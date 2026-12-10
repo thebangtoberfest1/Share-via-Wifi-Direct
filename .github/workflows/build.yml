@@ -1,9 +1,9 @@
-     name: Build Android APK
+name: Build Android APK
 
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: # Allows you to trigger the build manually from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build:
