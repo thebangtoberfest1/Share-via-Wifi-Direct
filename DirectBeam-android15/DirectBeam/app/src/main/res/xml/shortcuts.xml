@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Enables Direct Share targets in the top row of the Android 15 Share Sheet -->
+    <share-target android:targetClass="com.directbeam.wifishare.ShareDirectActivity">
+        <data android:mimeType="*/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="application/pdf" />
+        <data android:mimeType="text/plain" />
+        <category android:name="com.directbeam.wifishare.category.WIFI_DIRECT_SHARE_TARGET" />
+    </share-target>
+</shortcuts>

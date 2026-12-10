@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DirectBeam</string>
+    <string name="share_menu_label">Share via Wi-Fi Direct</string>
+    <string name="transfer_channel_name">Wi-Fi Direct Transfers</string>
+    <string name="transfer_channel_desc">Live progress for peer-to-peer Wi-Fi Direct transfers</string>
+</resources>
