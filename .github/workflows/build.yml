@@ -19,16 +19,38 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Grant execute permission for gradlew
-        working-directory: ./android
-        run: chmod +x gradlew
+      - name: Locate project and build APK
+        run: |
+          echo "=== Repository Files ==="
+          find . -maxdepth 3 -not -path '*/.*'
 
-      - name: Build Debug APK
-        working-directory: ./android
-        run: ./gradlew assembleDebug
+          # Find the directory containing gradlew, or fallback to root settings.gradle
+          if [ -f "./gradlew" ]; then
+            PROJECT_DIR="."
+          else
+            GRADLEW_PATH=$(find . -maxdepth 3 -name "gradlew" | head -n 1)
+            if [ -n "$GRADLEW_PATH" ]; then
+              PROJECT_DIR=$(dirname "$GRADLEW_PATH")
+            else
+              SETTINGS_PATH=$(find . -maxdepth 3 -name "settings.gradle*" | head -n 1)
+              PROJECT_DIR=$(dirname "${SETTINGS_PATH:-.}")
+            fi
+          fi
+
+          echo "=== Building in: $PROJECT_DIR ==="
+          cd "$PROJECT_DIR"
+
+          # Generate gradlew if it was excluded by .gitignore
+          if [ ! -f "./gradlew" ]; then
+            echo "gradlew not found, generating wrapper..."
+            gradle wrapper
+          fi
+
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: "**/build/outputs/apk/debug/*.apk"
